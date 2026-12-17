@@ -120,6 +120,7 @@ module.exports = {
       from: {},
       to: {
         couldNotResolve: true,
+        pathNot: "^next/font/", // módulos virtuais do Next.js
       },
     },
     {
