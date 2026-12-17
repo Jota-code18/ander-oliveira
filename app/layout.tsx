@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AgeGate } from "@/components/layout/age-gate";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { openGraphFor } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { mono, sans, serif } from "./fonts";
 import "./globals.css";
@@ -13,12 +14,7 @@ export const metadata: Metadata = {
     template: "%s | Ander & Oliveira",
   },
   description: site.description,
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    siteName: site.name,
-    url: "/",
-  },
+  openGraph: openGraphFor("/"),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
