@@ -18,6 +18,17 @@ Estas regras valem para qualquer pessoa ou agente de IA, de qualquer modelo, que
 
 Next.js (App Router) · TypeScript estrito · Tailwind CSS v4 · shadcn/ui com tema do Tweakcn · Motion · Vercel.
 
+**Loja: Shopify headless.** O site é feito em Next.js na Vercel; produtos, preços, estoque, Clube de Fundadores e checkout vêm da Shopify pela Storefront API (canal Headless). O checkout é o da própria Shopify. Não reimplementar carrinho, pagamento ou estoque fora da Shopify.
+
+## Estrutura de pastas
+
+- `app/`: rotas (App Router), `layout.tsx`, `globals.css`.
+- `components/ui/`: componentes do shadcn/ui (adicionar com `npx shadcn@latest add <nome>`).
+- `components/`: componentes do site, por seção.
+- `lib/`: utilitários e integrações (`lib/utils.ts`; `lib/shopify/` para a Storefront API).
+- `public/`: arquivos estáticos (`llms.txt`, imagens, favicon).
+- `docs/`: documentação do projeto (palavras-chave em `docs/seo.md`).
+
 ## Regras de interface
 
 - `app/globals.css` é a **única fonte** de cores, fontes, raios e curvas de animação. Nunca escreva cor, fonte ou tamanho fixo direto no componente; use os tokens.
@@ -54,3 +65,21 @@ Next.js (App Router) · TypeScript estrito · Tailwind CSS v4 · shadcn/ui com t
 - Rodapé e peças com as advertências: "Beba com moderação. Venda proibida para menores de 18 anos."
 - Formulários com consentimento LGPD explícito e link para a política de privacidade.
 - Não publicar provas sociais inventadas: depoimentos, logos e números só com autorização e quando forem reais.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
