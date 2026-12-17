@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd, openGraphFor } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -6,11 +8,20 @@ export const metadata: Metadata = {
   description:
     "Como a Ander & Oliveira trata os dados do Clube de Fundadores e da verificação de idade, de acordo com a LGPD.",
   alternates: { canonical: "/privacidade" },
+  openGraph: openGraphFor("/privacidade"),
 };
 
 export default function PrivacidadePage() {
   return (
     <article className="mx-auto max-w-3xl px-5 pt-36 pb-24 md:px-8 md:pt-44">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Início", path: "/" },
+            { name: "Política de privacidade", path: "/privacidade" },
+          ]),
+        ]}
+      />
       <h1 className="text-title">Política de privacidade</h1>
       <p className="mt-4 text-sm text-muted-foreground">Versão preliminar, sujeita a revisão.</p>
 

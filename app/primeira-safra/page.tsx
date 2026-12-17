@@ -3,7 +3,9 @@ import Image from "next/image";
 import { ClubForm } from "@/components/clube/clube-form";
 import { SectionHeading } from "@/components/home/section-heading";
 import { Reveal } from "@/components/motion/reveal";
+import { JsonLd } from "@/components/seo/json-ld";
 import { faq, steps } from "@/lib/content/primeira-safra";
+import { breadcrumbJsonLd, launchEventJsonLd, openGraphFor } from "@/lib/seo";
 import { site } from "@/lib/site";
 import rotulo from "@/public/images/rotulo-saura-syrah.webp";
 
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
   description:
     "Primeira safra da Ander & Oliveira, vinho goiano do Cerrado, em março de 2027. Entre no Clube de Fundadores: garrafas limitadas e sem mínimo de compra.",
   alternates: { canonical: "/primeira-safra" },
-  openGraph: { url: "/primeira-safra" },
+  openGraph: openGraphFor("/primeira-safra"),
 };
 
 const faqJsonLd = {
@@ -28,10 +30,15 @@ const faqJsonLd = {
 export default function PrimeiraSafraPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD gerado a partir de conteúdo estático
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      <JsonLd
+        data={[
+          faqJsonLd,
+          breadcrumbJsonLd([
+            { name: "Início", path: "/" },
+            { name: "Primeira Safra", path: "/primeira-safra" },
+          ]),
+          launchEventJsonLd(),
+        ]}
       />
 
       <section

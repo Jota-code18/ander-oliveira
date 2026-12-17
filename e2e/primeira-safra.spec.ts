@@ -7,8 +7,8 @@ test.beforeEach(async ({ context, baseURL }) => {
 test("a página da Primeira Safra tem um h1 e o FAQ em JSON-LD", async ({ page }) => {
   await page.goto("/primeira-safra");
   await expect(page.locator("h1")).toHaveCount(1);
-  const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(jsonLd ?? "{}")["@type"]).toBe("FAQPage");
+  const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+  expect(blocks.map((block) => JSON.parse(block)["@type"])).toContain("FAQPage");
 });
 
 test("o formulário mostra os erros sem perder o que foi digitado", async ({ page }) => {
