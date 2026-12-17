@@ -12,6 +12,8 @@
   /* Paleta do Brand Book */
   --wine: #4a0e1f;
   --terra: #a0522d;
+  /* Terra escurecida para texto pequeno sobre o claro (5,3:1 no pergaminho) */
+  --terra-ink: #8a4423;
   --charcoal: #1a1a1a;
   --gold: #c9a961;
   --cerrado: #3d4f3a;
@@ -113,6 +115,7 @@
 
   --color-wine: var(--wine);
   --color-terra: var(--terra);
+  --color-terra-ink: var(--terra-ink);
   --color-charcoal: var(--charcoal);
   --color-gold: var(--gold);
   --color-cerrado: var(--cerrado);
