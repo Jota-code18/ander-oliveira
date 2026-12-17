@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Tokens provisórios. O tema completo do Tweakcn, com a paleta do
+ * Brand Book, entra na issue #6. Este arquivo é a única fonte de
+ * cores, fontes, raios e curvas do site.
+ */
+:root {
+  --background: #e8dcc4;
+  --foreground: #1a1a1a;
+  --primary: #4a0e1f;
+  --primary-foreground: #e8dcc4;
+  --radius: 0.125rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --radius-sm: var(--radius);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Georgia, serif;
+}
