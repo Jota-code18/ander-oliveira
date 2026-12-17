@@ -12,7 +12,10 @@ export const hero = {
 export const manifesto =
   "Fazemos vinho no Cerrado goiano, com a uva, a terra e o clima que temos aqui. Sem pressa, uma safra de cada vez.";
 
-/** A confirmar com o João: latitude, altitude, número de castas e ano. */
+/**
+ * PROVISÓRIO: números de exemplo, combinados com o João em 17/12/2026.
+ * Trocar pelos dados reais da vinícola antes de o site ir ao ar.
+ */
 export const terroirFacts = [
   { value: "1.040 m", label: "de altitude" },
   { value: "16°24′ S", label: "de latitude" },
