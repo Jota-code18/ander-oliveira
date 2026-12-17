@@ -36,7 +36,7 @@ Next.js (App Router) · TypeScript estrito · Tailwind CSS v4 · shadcn/ui com t
 - **Motion Principles**: todo elemento que carrega dado tem skeleton no formato do conteúdo final; imagens e vídeos abaixo da dobra com lazy loading; animações suaves de entrada, saída, carregamento e progresso; respeitar `prefers-reduced-motion`.
 - **Acessibilidade WCAG AA**: contraste mínimo 4,5:1, foco visível, navegação por teclado, texto alternativo em toda imagem. O Ouro Capim Seco (`#C9A961`) nunca é usado como texto sobre fundo claro.
 - **Identidade**: seguir o Brand Book v1.0 da casa (guardado fora do repositório). Paleta: Vinho Cabernet `#4A0E1F`, Terra do Cerrado `#A0522D`, Negro Carvão `#1A1A1A`, Ouro Capim Seco `#C9A961`, Verde Cerrado `#3D4F3A`, Bege Pergaminho `#E8DCC4`. Fontes: Cormorant Garamond, Inter, JetBrains Mono.
-- **Voz**: pausada, confiante, sem rodeios. Sem superlativos ("o melhor vinho premium do Brasil") e sem clichês de notas de prova; prefira fatos do Cerrado.
+- **Voz**: pausada, confiante, sem rodeios. Tom tranquilo, de quem apresenta o próprio trabalho sem alarde. Sem pioneirismo nem heroísmo ("plantamos onde poucos acreditaram", "contra tudo e todos", comparações com o Velho Mundo). Sem superlativos ("o melhor vinho premium do Brasil") e sem clichês de notas de prova; prefira fatos simples do Cerrado e da família.
 
 ## SEO, AEO e GEO
 
