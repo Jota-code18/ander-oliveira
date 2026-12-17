@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { AgeGate } from "@/components/layout/age-gate";
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -40,6 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <AgeGate />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
