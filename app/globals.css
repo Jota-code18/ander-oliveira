@@ -1,29 +1,202 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
 /*
- * Tokens provisórios. O tema completo do Tweakcn, com a paleta do
- * Brand Book, entra na issue #6. Este arquivo é a única fonte de
- * cores, fontes, raios e curvas do site.
+ * Única fonte de cores, fontes, raios, sombras e curvas de animação do site.
+ * Tema do Tweakcn (base "Elegant Luxury") ajustado ao Brand Book v1.0.
+ * Ouro Capim Seco (--accent / --gold) nunca é texto sobre fundo claro (1,7:1).
  */
 :root {
-  --background: #e8dcc4;
-  --foreground: #1a1a1a;
-  --primary: #4a0e1f;
-  --primary-foreground: #e8dcc4;
+  /* Paleta do Brand Book */
+  --wine: #4a0e1f;
+  --terra: #a0522d;
+  /* Terra escurecida para texto pequeno sobre o claro (5,3:1 no pergaminho) */
+  --terra-ink: #8a4423;
+  --charcoal: #1a1a1a;
+  --gold: #c9a961;
+  --cerrado: #3d4f3a;
+  --parchment: #e8dcc4;
+  --cream: #f5efe3;
+  --malbec: #5c0a26;
+  --syrah: #3b1a2e;
+  --cab-franc: #6b1a2c;
+
+  /* Papéis do shadcn/ui */
+  --background: var(--parchment);
+  --foreground: var(--charcoal);
+  --card: var(--cream);
+  --card-foreground: var(--charcoal);
+  --popover: var(--cream);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--wine);
+  --primary-foreground: var(--cream);
+  --secondary: var(--cerrado);
+  --secondary-foreground: var(--cream);
+  --muted: #ddd0b5;
+  --muted-foreground: #5a4a3a;
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: #9b1c1c;
+  --destructive-foreground: #ffffff;
+  --border: #cbb994;
+  --input: #cbb994;
+  --ring: var(--terra);
+  --chart-1: var(--wine);
+  --chart-2: var(--terra);
+  --chart-3: var(--gold);
+  --chart-4: var(--cerrado);
+  --chart-5: var(--malbec);
+
+  /* Blocos escuros (hero, Clube, rodapé) */
+  --surface-dark: var(--wine);
+  --surface-dark-foreground: var(--parchment);
+  --surface-ink: var(--charcoal);
+
   --radius: 0.125rem;
+  --shadow-color: 26 26 26;
+
+  /* Curvas e durações de animação */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+}
+
+.dark {
+  --background: var(--charcoal);
+  --foreground: var(--parchment);
+  --card: #241a1c;
+  --card-foreground: var(--parchment);
+  --popover: #241a1c;
+  --popover-foreground: var(--parchment);
+  --primary: var(--gold);
+  --primary-foreground: var(--charcoal);
+  --secondary: var(--cerrado);
+  --secondary-foreground: var(--parchment);
+  --muted: #2a2426;
+  --muted-foreground: #b8ab95;
+  --accent: var(--wine);
+  --accent-foreground: var(--parchment);
+  --destructive: #dc4c4c;
+  --destructive-foreground: var(--charcoal);
+  --border: #3a3032;
+  --input: #3a3032;
+  --ring: var(--gold);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --radius-sm: var(--radius);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-wine: var(--wine);
+  --color-terra: var(--terra);
+  --color-terra-ink: var(--terra-ink);
+  --color-charcoal: var(--charcoal);
+  --color-gold: var(--gold);
+  --color-cerrado: var(--cerrado);
+  --color-parchment: var(--parchment);
+  --color-cream: var(--cream);
+  --color-malbec: var(--malbec);
+  --color-syrah: var(--syrah);
+  --color-cab-franc: var(--cab-franc);
+  --color-surface-dark: var(--surface-dark);
+  --color-surface-dark-foreground: var(--surface-dark-foreground);
+  --color-surface-ink: var(--surface-ink);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 2);
+  --radius-xl: calc(var(--radius) * 4);
+
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-md: 0 2px 12px rgb(var(--shadow-color) / 0.08);
+
+  --ease-out-soft: var(--ease-out-soft);
+  --ease-in-out-soft: var(--ease-in-out-soft);
+
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-title: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-title--line-height: 1.1;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Georgia, serif;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* biome-ignore-start lint/complexity/noImportantStyles: precisa vencer qualquer animação para respeitar prefers-reduced-motion */
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    /* biome-ignore-end lint/complexity/noImportantStyles: fim do bloco */
+  }
 }

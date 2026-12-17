@@ -2,12 +2,5 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["app/**/*.{ts,tsx}", "e2e/**/*.ts"],
   "project": ["**/*.{ts,tsx,mjs,cjs,css}"],
-  "ignoreDependencies": [
-    "tailwindcss",
-    "tw-animate-css",
-    "@commitlint/cli",
-    "class-variance-authority",
-    "lucide-react",
-    "@testing-library/react"
-  ]
+  "ignoreDependencies": ["class-variance-authority", "@testing-library/react"]
 }
