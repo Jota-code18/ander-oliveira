@@ -7,6 +7,7 @@ Closes #
 ## Como testar
 
 ## Checklist
+
 - [ ] Cita a issue acima
 - [ ] Usa só tokens do `app/globals.css`
 - [ ] HTML semântico e acessibilidade AA
