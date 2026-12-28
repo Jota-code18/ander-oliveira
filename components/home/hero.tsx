@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Ampersand } from "@/components/brand/logo";
+import { buttonVariants } from "@/components/ui/button";
 import { hero } from "@/lib/content/home";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -14,6 +16,10 @@ export function Hero() {
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,var(--cab-franc),transparent_60%),radial-gradient(ellipse_at_10%_90%,var(--terra),transparent_55%)] opacity-50"
       />
+      {/* O "&" da casa como assinatura do hero: entra desfocado e assenta devagar. */}
+      <span aria-hidden>
+        <Ampersand className="hero-amp pointer-events-none absolute -top-[6%] right-[-12%] text-[clamp(22rem,58vw,52rem)] leading-none opacity-25 select-none md:right-[-4%] md:opacity-35" />
+      </span>
       <div className="relative mx-auto w-full max-w-6xl px-5 pt-32 pb-16 md:px-8 md:pb-24">
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 ease-out-soft">
           <h1 id="hero-titulo" className="max-w-3xl text-display">
@@ -27,10 +33,7 @@ export function Hero() {
         </div>
         <div className="animate-in fade-in slide-in-from-bottom-6 fill-mode-both delay-300 duration-700 ease-out-soft">
           <div className="mt-10 flex flex-wrap gap-3">
-            <Link
-              href="/primeira-safra#clube"
-              className="rounded-md bg-gold px-6 py-4 font-semibold text-charcoal transition-transform duration-150 hover:-translate-y-0.5"
-            >
+            <Link href="/primeira-safra#clube" className={buttonVariants()}>
               Entrar no Clube de Fundadores
             </Link>
             {whatsapp ? (
@@ -38,7 +41,7 @@ export function Hero() {
                 href={whatsapp}
                 target="_blank"
                 rel="noopener"
-                className="rounded-md border border-gold px-6 py-4"
+                className={buttonVariants({ variant: "outline" })}
               >
                 Falar no WhatsApp
               </a>

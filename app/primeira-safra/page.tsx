@@ -4,10 +4,11 @@ import { ClubForm } from "@/components/clube/clube-form";
 import { SectionHeading } from "@/components/home/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
+import { buttonVariants } from "@/components/ui/button";
 import { faq, steps } from "@/lib/content/primeira-safra";
 import { breadcrumbJsonLd, launchEventJsonLd, openGraphFor } from "@/lib/seo";
 import { site } from "@/lib/site";
-import rotulo from "@/public/images/rotulo-saura-syrah.webp";
+import garrafa from "@/public/images/garrafa-saura.webp";
 
 export const metadata: Metadata = {
   title: "Lançamento do vinho goiano: Primeira Safra",
@@ -59,10 +60,7 @@ export default function PrimeiraSafraPage() {
             O lançamento do nosso vinho goiano é pequeno. Quem entra no Clube de Fundadores recebe o
             aviso antes e escolhe as garrafas primeiro, sem mínimo de compra.
           </p>
-          <a
-            href="#clube"
-            className="mt-10 inline-block rounded-md bg-gold px-6 py-4 font-semibold text-charcoal"
-          >
+          <a href="#clube" className={buttonVariants({ className: "mt-10" })}>
             Entrar no Clube de Fundadores
           </a>
         </div>
@@ -70,13 +68,13 @@ export default function PrimeiraSafraPage() {
 
       <section aria-labelledby="vinhos-titulo" className="bg-card py-24 md:py-32">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[2fr_3fr] md:px-8">
-          <Reveal className="mx-auto w-full max-w-[16rem]">
+          <Reveal className="mx-auto w-full max-w-[12rem]">
             <Image
-              src={rotulo}
-              alt="Rótulo do Saurá Syrah, com dois pássaros sobre um ramo de videira."
+              src={garrafa}
+              alt="Garrafa do Saurá Syrah com cápsula vinho e o rótulo de dois pássaros sobre um ramo de videira."
               placeholder="blur"
-              sizes="256px"
-              className="h-auto w-full"
+              sizes="192px"
+              className="h-auto w-full rounded-2xl shadow-lg"
             />
           </Reveal>
           <Reveal delay={0.1}>

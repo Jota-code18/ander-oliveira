@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Wordmark } from "@/components/brand/logo";
+import { buttonVariants } from "@/components/ui/button";
 import { confirmationCookie, shouldAskAge } from "@/lib/age-gate";
 import { site } from "@/lib/site";
 
@@ -30,9 +32,11 @@ export function AgeGate() {
       aria-labelledby="idade-titulo"
       aria-describedby="idade-texto"
       onCancel={(event) => event.preventDefault()}
-      className="m-auto w-[min(92vw,28rem)] rounded-lg bg-surface-dark p-8 text-center text-surface-dark-foreground shadow-md backdrop:bg-charcoal/80 backdrop:backdrop-blur-sm open:animate-in open:fade-in-0 open:zoom-in-95"
+      className="m-auto w-[min(92vw,28rem)] rounded-2xl bg-surface-dark p-8 text-center text-surface-dark-foreground shadow-md backdrop:bg-charcoal/80 backdrop:backdrop-blur-sm open:animate-in open:fade-in-0 open:zoom-in-95"
     >
-      <p className="font-serif text-lg tracking-[0.2em] uppercase">{site.name}</p>
+      <p className="text-xl">
+        <Wordmark />
+      </p>
       {denied ? (
         <>
           <h2 id="idade-titulo" className="mt-6 text-title">
@@ -51,17 +55,13 @@ export function AgeGate() {
             Para entrar, confirme que você tem idade para consumir bebidas alcoólicas.
           </p>
           <div className="mt-8 flex justify-center gap-3">
-            <button
-              type="button"
-              onClick={confirm}
-              className="rounded-md bg-gold px-6 py-3 font-semibold text-charcoal"
-            >
+            <button type="button" onClick={confirm} className={buttonVariants({ size: "md" })}>
               Sim, tenho
             </button>
             <button
               type="button"
               onClick={() => setDenied(true)}
-              className="rounded-md border border-surface-dark-foreground/50 px-6 py-3"
+              className={buttonVariants({ variant: "outline", size: "md" })}
             >
               Não
             </button>

@@ -3,6 +3,8 @@
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { Wordmark } from "@/components/brand/logo";
+import { buttonVariants } from "@/components/ui/button";
 import { mainNav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -27,17 +29,21 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 md:h-20 md:px-8">
         <Link
           href="/"
-          className="font-serif text-xl tracking-[0.12em] uppercase md:text-2xl"
+          aria-label={`${site.name}, início`}
+          className="rounded-sm text-xl md:text-2xl"
           onClick={() => setOpen(false)}
         >
-          {site.name}
+          <Wordmark />
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm tracking-wide">
             {mainNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="opacity-90 hover:opacity-100 hover:underline">
+                <Link
+                  href={item.href}
+                  className="relative opacity-85 transition-opacity duration-200 after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 after:ease-out-soft hover:opacity-100 hover:after:scale-x-100"
+                >
                   {item.label}
                 </Link>
               </li>
@@ -47,14 +53,14 @@ export function SiteHeader() {
 
         <Link
           href="/primeira-safra#clube"
-          className="hidden rounded-md bg-gold px-4 py-2 text-sm font-semibold text-charcoal transition-transform duration-150 hover:-translate-y-0.5 md:inline-block"
+          className={cn(buttonVariants({ size: "md" }), "hidden text-sm md:inline-flex")}
         >
           Clube de Fundadores
         </Link>
 
         <button
           type="button"
-          className="-mr-2 p-2 md:hidden"
+          className="-mr-2 rounded-full p-2 md:hidden"
           aria-expanded={open}
           aria-controls="menu-celular"
           onClick={() => setOpen((v) => !v)}
@@ -82,7 +88,7 @@ export function SiteHeader() {
         <Link
           href="/primeira-safra#clube"
           onClick={() => setOpen(false)}
-          className="block rounded-md bg-gold px-4 py-3 text-center font-semibold text-charcoal"
+          className={cn(buttonVariants({ size: "md" }), "flex w-full")}
         >
           Entrar no Clube de Fundadores
         </Link>

@@ -14,10 +14,10 @@ export function Grapes() {
           {grapes.map((grape, index) => (
             <li key={grape.name} className="snap-start">
               <Reveal delay={index * 0.08} className="h-full">
-                <article className="flex h-full flex-col rounded-md bg-card shadow-sm">
+                <article className="flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-sm transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-lg">
                   <div
                     className={cn(
-                      "flex h-32 items-end rounded-t-md p-5 font-serif text-4xl text-cream",
+                      "flex h-32 items-end p-5 font-serif text-4xl text-cream",
                       grape.tone,
                     )}
                   >

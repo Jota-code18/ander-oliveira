@@ -1,3 +1,4 @@
+import { Filete } from "@/components/brand/filete";
 import { Reveal } from "@/components/motion/reveal";
 import { manifesto } from "@/lib/content/home";
 
@@ -9,11 +10,11 @@ export function Manifesto() {
           Como fazemos
         </h2>
         <Reveal>
-          <div aria-hidden className="mx-auto h-px w-24 bg-terra" />
+          <Filete className="mx-auto w-40 text-terra" />
           <blockquote className="my-10 font-serif text-3xl leading-snug text-wine italic md:text-4xl">
             <p>{manifesto}</p>
           </blockquote>
-          <div aria-hidden className="mx-auto h-px w-24 bg-terra" />
+          <Filete className="mx-auto w-40 text-terra" />
         </Reveal>
       </div>
     </section>
