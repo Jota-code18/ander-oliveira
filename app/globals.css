@@ -227,3 +227,15 @@
 .hero-amp {
   animation: amp-settle 1.8s var(--ease-out-soft) 0.2s both;
 }
+
+/* Foto de fundo das seções: aparece devagar, já atrás do véu. */
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.backdrop-photo {
+  animation: backdrop-in 1.6s var(--ease-out-soft) both;
+}

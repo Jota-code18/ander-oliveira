@@ -1,11 +1,13 @@
 import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { SectionBackdrop } from "@/components/backdrop/section-backdrop";
 import { ClubForm } from "@/components/clube/clube-form";
 import { SectionHeading } from "@/components/home/section-heading";
 import { Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { buttonVariants } from "@/components/ui/button";
+import { fotos } from "@/lib/content/fotos";
 import { faq, steps } from "@/lib/content/primeira-safra";
 import { breadcrumbJsonLd, launchEventJsonLd, openGraphFor } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -45,8 +47,9 @@ export default function PrimeiraSafraPage() {
 
       <section
         aria-labelledby="safra-titulo"
-        className="bg-surface-dark pt-28 pb-16 text-surface-dark-foreground md:pt-36 md:pb-20"
+        className="relative isolate overflow-hidden bg-surface-dark pt-28 pb-16 text-surface-dark-foreground md:pt-36 md:pb-20"
       >
+        <SectionBackdrop photo={fotos.safraAbertura} preload veil="left" />
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <p className="font-mono text-xs tracking-[0.25em] text-gold uppercase">
             {site.launchLabel}
@@ -112,8 +115,9 @@ export default function PrimeiraSafraPage() {
       <section
         id="clube"
         aria-labelledby="clube-form-titulo"
-        className="scroll-mt-16 bg-surface-dark py-6 text-surface-dark-foreground sm:py-10 md:scroll-mt-20 md:py-14"
+        className="relative isolate scroll-mt-16 overflow-hidden bg-surface-dark py-6 text-surface-dark-foreground sm:py-10 md:scroll-mt-20 md:py-14"
       >
+        <SectionBackdrop photo={fotos.safraClube} veil="left" />
         <div className="mx-auto grid max-w-6xl items-center gap-4 px-5 md:grid-cols-2 md:gap-12 md:px-8">
           <div>
             <SectionHeading id="clube-form-titulo" eyebrow="Inscrição" tone="dark">
