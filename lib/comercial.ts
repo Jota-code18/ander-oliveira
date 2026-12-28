@@ -2,7 +2,7 @@
 import { normalizeBrazilPhone } from "./clube";
 
 export const BUSINESS_TYPES = ["Restaurante", "Bar", "Empório ou loja", "Hotel", "Outro"] as const;
-export type BusinessType = (typeof BUSINESS_TYPES)[number];
+type BusinessType = (typeof BUSINESS_TYPES)[number];
 
 export type BusinessLead = {
   company: string;
