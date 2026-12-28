@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/reveal";
+import { buttonVariants } from "@/components/ui/button";
 import { club } from "@/lib/content/home";
 import { site } from "@/lib/site";
 import { SectionHeading } from "./section-heading";
@@ -21,10 +22,7 @@ export function ClubCall() {
         <p className="mt-6 max-w-xl font-serif text-xl text-surface-dark-foreground/90">
           {club.text}
         </p>
-        <Link
-          href="/primeira-safra#clube"
-          className="mt-10 inline-block rounded-md bg-gold px-6 py-4 font-semibold text-charcoal"
-        >
+        <Link href="/primeira-safra#clube" className={buttonVariants({ className: "mt-10" })}>
           Entrar no Clube de Fundadores
         </Link>
       </Reveal>

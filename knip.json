@@ -2,5 +2,5 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["app/**/*.{ts,tsx}", "e2e/**/*.ts"],
   "project": ["**/*.{ts,tsx,mjs,cjs,css}"],
-  "ignoreDependencies": ["class-variance-authority", "@testing-library/react"]
+  "ignoreDependencies": ["@testing-library/react"]
 }

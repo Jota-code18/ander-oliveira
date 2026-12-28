@@ -2,20 +2,24 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { type ClubFormState, joinClub } from "@/lib/clube-action";
 import { cn } from "@/lib/utils";
 
 const initial: ClubFormState = { status: "inicial" };
 
 const inputClass =
-  "mt-1 w-full rounded-md border border-input bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive";
+  "mt-1 w-full rounded-lg border border-input bg-background px-4 py-3 transition-colors duration-200 focus:border-terra text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive";
 
 export function ClubForm() {
   const [state, action, pending] = useActionState(joinClub, initial);
 
   if (state.status === "salvo") {
     return (
-      <div role="status" className="rounded-md bg-card p-8 text-card-foreground">
+      <div
+        role="status"
+        className="animate-in rounded-2xl bg-card p-8 duration-500 fade-in zoom-in-95 text-card-foreground"
+      >
         <p className="font-serif text-3xl">Obrigado{state.name ? `, ${state.name}` : ""}.</p>
         <p className="mt-3 text-muted-foreground">
           Você está no Clube de Fundadores. Avisamos pelo WhatsApp quando a primeira safra abrir.
@@ -32,7 +36,7 @@ export function ClubForm() {
       action={action}
       noValidate
       aria-describedby="clube-aviso"
-      className="rounded-md bg-card p-6 text-card-foreground shadow-md md:p-8"
+      className="rounded-2xl bg-card p-6 text-card-foreground shadow-lg md:p-8"
     >
       <div className="space-y-5">
         <Field id="clube-nome" label="Nome" error={errors.name}>
@@ -128,8 +132,8 @@ export function ClubForm() {
         type="submit"
         disabled={pending}
         className={cn(
-          "mt-8 w-full rounded-md bg-primary px-6 py-4 font-semibold text-primary-foreground transition-opacity",
-          pending && "opacity-70",
+          buttonVariants({ variant: "primary", className: "mt-8 w-full" }),
+          pending && "animate-pulse",
         )}
       >
         {pending ? "Enviando…" : "Entrar no Clube de Fundadores"}

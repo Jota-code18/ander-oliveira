@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { mainNav, site, whatsappLink } from "@/lib/site";
 
 export function SiteFooter() {
@@ -8,8 +9,8 @@ export function SiteFooter() {
     <footer className="bg-surface-ink text-parchment">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[2fr_1fr_1fr] md:px-8">
         <div>
-          <p className="font-serif text-2xl tracking-[0.12em] uppercase">{site.name}</p>
-          <p className="mt-3 max-w-sm text-sm text-parchment/80">
+          <Logo className="text-parchment" />
+          <p className="mt-6 max-w-sm text-sm text-parchment/80">
             Vinícola de família em Goiás. Vinho do Cerrado, uma safra de cada vez.
           </p>
         </div>

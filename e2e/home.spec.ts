@@ -31,3 +31,24 @@ test.describe("Home", () => {
     ).toHaveAttribute("href", "/primeira-safra#clube");
   });
 });
+
+test.describe("Identidade", () => {
+  test.beforeEach(async ({ context, baseURL }) => {
+    await context.addCookies([{ name: "ao_maioridade", value: "sim", url: baseURL ?? "" }]);
+  });
+
+  test("logo no cabeçalho leva ao início com nome acessível", async ({ page }) => {
+    await page.goto("/primeira-safra");
+    await page.getByRole("link", { name: "Ander & Oliveira, início" }).click();
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("garrafa do Saurá tem texto alternativo", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("img", { name: /Garrafa do Saurá/ }).first()).toBeVisible();
+  });
+
+  test("ícone do site com o monograma", async ({ request }) => {
+    expect((await request.get("/icon.png")).ok()).toBe(true);
+  });
+});

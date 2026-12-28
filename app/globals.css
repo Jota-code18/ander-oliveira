@@ -54,7 +54,8 @@
   --surface-dark-foreground: var(--parchment);
   --surface-ink: var(--charcoal);
 
-  --radius: 0.125rem;
+  /* Bordas arredondadas (pedido do João, 28/12/2026). Botões usam rounded-full. */
+  --radius: 0.75rem;
   --shadow-color: 26 26 26;
 
   /* Curvas e durações de animação */
@@ -63,6 +64,10 @@
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 700ms;
+
+  /* Logo (Brand Book § 03): tracking 0,22em; 0,12em entre o & e os termos */
+  --logo-tracking: 0.22em;
+  --logo-amp-gap: 0.12em;
 }
 
 .dark {
@@ -130,15 +135,18 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-smallcaps: var(--font-cormorant-sc), var(--font-cormorant), ui-serif, Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --radius-sm: calc(var(--radius) * 0.5);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) * 2);
-  --radius-xl: calc(var(--radius) * 4);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
 
   --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
   --shadow-md: 0 2px 12px rgb(var(--shadow-color) / 0.08);
+  --shadow-lg: 0 12px 32px -8px rgb(var(--shadow-color) / 0.22);
 
   --ease-out-soft: var(--ease-out-soft);
   --ease-in-out-soft: var(--ease-in-out-soft);
@@ -159,6 +167,7 @@
   }
 
   body {
+    caret-color: var(--wine);
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
@@ -177,6 +186,11 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--wine);
+    color: var(--cream);
   }
 
   :focus-visible {
@@ -199,4 +213,17 @@
     }
     /* biome-ignore-end lint/complexity/noImportantStyles: fim do bloco */
   }
+}
+
+/* Assinatura do hero: o "&" da casa entra desfocado e assenta devagar. */
+@keyframes amp-settle {
+  from {
+    opacity: 0;
+    filter: blur(24px);
+    transform: translateY(2%) scale(1.04);
+  }
+}
+
+.hero-amp {
+  animation: amp-settle 1.8s var(--ease-out-soft) 0.2s both;
 }
