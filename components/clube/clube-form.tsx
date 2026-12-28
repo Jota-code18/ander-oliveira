@@ -2,14 +2,12 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { Field, inputClass } from "@/components/forms/field";
 import { buttonVariants } from "@/components/ui/button";
 import { type ClubFormState, joinClub } from "@/lib/clube-action";
 import { cn } from "@/lib/utils";
 
 const initial: ClubFormState = { status: "inicial" };
-
-const inputClass =
-  "mt-1 w-full rounded-lg border border-input bg-background px-4 py-2 sm:py-2.5 transition-colors duration-200 focus:border-terra text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive";
 
 export function ClubForm() {
   const [state, action, pending] = useActionState(joinClub, initial);
@@ -151,31 +149,5 @@ export function ClubForm() {
         ) : null}
       </div>
     </form>
-  );
-}
-
-function Field({
-  id,
-  label,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
-      {children}
-      {error ? (
-        <p id={`${id}-erro`} className="mt-2 text-sm text-destructive">
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }

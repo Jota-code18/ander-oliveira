@@ -6,6 +6,7 @@ Até a loja na Shopify ficar pronta, o formulário do site envia cada inscriçã
 
 1. Crie uma planilha chamada **Clube de Fundadores** na conta Google da vinícola.
 2. Na primeira linha, escreva os cabeçalhos: `Data | Nome | WhatsApp | Cidade | Garrafas | Origem`.
+3. Crie uma segunda aba chamada **Comercial**, com os cabeçalhos `Data | Casa | Nome | WhatsApp | Cidade | Tipo | Mensagem`. Ela recebe os contatos da página Para restaurantes.
 
 ## 2. Colar o script
 
@@ -24,16 +25,32 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    SpreadsheetApp.getActiveSpreadsheet()
-      .getSheets()[0]
-      .appendRow([
-        dados.criadoEm || new Date().toISOString(),
-        String(dados.name || "").slice(0, 80),
-        "'" + String(dados.whatsapp || ""),
-        String(dados.city || ""),
-        dados.bottles || "",
-        dados.origem || "site",
-      ]);
+    const planilha = SpreadsheetApp.getActiveSpreadsheet();
+    if (dados.origem === "comercial") {
+      // Contatos da página Para restaurantes vão para a aba "Comercial".
+      planilha
+        .getSheetByName("Comercial")
+        .appendRow([
+          dados.criadoEm || new Date().toISOString(),
+          String(dados.company || "").slice(0, 100),
+          String(dados.name || "").slice(0, 80),
+          "'" + String(dados.whatsapp || ""),
+          String(dados.city || ""),
+          String(dados.type || ""),
+          String(dados.message || "").slice(0, 600),
+        ]);
+    } else {
+      planilha
+        .getSheets()[0]
+        .appendRow([
+          dados.criadoEm || new Date().toISOString(),
+          String(dados.name || "").slice(0, 80),
+          "'" + String(dados.whatsapp || ""),
+          String(dados.city || ""),
+          dados.bottles || "",
+          dados.origem || "site",
+        ]);
+    }
   } finally {
     lock.releaseLock();
   }
@@ -54,7 +71,7 @@ Na Vercel, em **Settings → Environment Variables**, crie:
 - Nome: `CLUBE_WEBHOOK_URL`
 - Valor: `URL-DO-APP/exec?token=SUA-SENHA`
 
-Faça um novo deploy. A partir daí, cada inscrição vira uma linha na planilha.
+Faça um novo deploy. A partir daí, cada inscrição vira uma linha na planilha. Os contatos de Para restaurantes usam a mesma URL; se um dia quiser outra planilha para eles, crie `COMERCIAL_WEBHOOK_URL`.
 
 > A URL com a senha é um segredo: não publique no repositório nem em mensagens públicas.
 
