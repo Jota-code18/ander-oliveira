@@ -1,4 +1,6 @@
+import { SectionBackdrop } from "@/components/backdrop/section-backdrop";
 import { Reveal } from "@/components/motion/reveal";
+import { fotos } from "@/lib/content/fotos";
 import { terroirFacts } from "@/lib/content/home";
 import { SectionHeading } from "./section-heading";
 
@@ -7,8 +9,9 @@ export function Terroir() {
     <section
       id="terroir"
       aria-labelledby="terroir-titulo"
-      className="scroll-mt-16 md:scroll-mt-20 bg-secondary py-16 text-secondary-foreground md:py-24"
+      className="relative isolate scroll-mt-16 overflow-hidden md:scroll-mt-20 bg-secondary py-16 text-secondary-foreground md:py-24"
     >
+      <SectionBackdrop photo={fotos.terroir} tone="green" />
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading id="terroir-titulo" eyebrow="Terroir" tone="green">
           O Cerrado em números

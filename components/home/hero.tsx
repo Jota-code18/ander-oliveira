@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { SectionBackdrop } from "@/components/backdrop/section-backdrop";
 import { Ampersand } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
+import { fotos } from "@/lib/content/fotos";
 import { hero } from "@/lib/content/home";
 import { site, whatsappLink } from "@/lib/site";
 
@@ -10,8 +12,9 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-titulo"
-      className="relative flex min-h-[92svh] items-end overflow-hidden bg-surface-dark text-surface-dark-foreground"
+      className="relative isolate flex min-h-[92svh] items-end overflow-hidden bg-surface-dark text-surface-dark-foreground"
     >
+      <SectionBackdrop photo={fotos.homeAbertura} preload focus="center 70%" />
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,var(--cab-franc),transparent_60%),radial-gradient(ellipse_at_10%_90%,var(--terra),transparent_55%)] opacity-50"
