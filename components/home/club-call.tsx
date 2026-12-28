@@ -9,7 +9,7 @@ export function ClubCall() {
   return (
     <section
       aria-labelledby="clube-titulo"
-      className="bg-surface-dark py-24 text-surface-dark-foreground md:py-32"
+      className="bg-surface-dark py-16 text-surface-dark-foreground md:py-24"
     >
       <Reveal className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading

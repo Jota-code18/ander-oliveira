@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const initial: ClubFormState = { status: "inicial" };
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-input bg-background px-4 py-3 transition-colors duration-200 focus:border-terra text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive";
+  "mt-1 w-full rounded-lg border border-input bg-background px-4 py-2 sm:py-2.5 transition-colors duration-200 focus:border-terra text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive";
 
 export function ClubForm() {
   const [state, action, pending] = useActionState(joinClub, initial);
@@ -36,9 +36,9 @@ export function ClubForm() {
       action={action}
       noValidate
       aria-describedby="clube-aviso"
-      className="rounded-2xl bg-card p-6 text-card-foreground shadow-lg md:p-8"
+      className="rounded-2xl bg-card p-4 text-card-foreground shadow-lg sm:p-5 md:p-8"
     >
-      <div className="space-y-5">
+      <div className="space-y-3 sm:space-y-4">
         <Field id="clube-nome" label="Nome" error={errors.name}>
           <input
             id="clube-nome"
@@ -66,7 +66,7 @@ export function ClubForm() {
             className={inputClass}
           />
         </Field>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid grid-cols-2 items-end gap-3 sm:gap-5">
           <Field id="clube-cidade" label="Cidade (opcional)">
             <input
               id="clube-cidade"
@@ -76,11 +76,7 @@ export function ClubForm() {
               className={inputClass}
             />
           </Field>
-          <Field
-            id="clube-garrafas"
-            label="Quantas garrafas pensa em levar? (opcional)"
-            error={errors.bottles}
-          >
+          <Field id="clube-garrafas" label="Quantas garrafas? (opcional)" error={errors.bottles}>
             <input
               id="clube-garrafas"
               name="bottles"
@@ -132,7 +128,7 @@ export function ClubForm() {
         type="submit"
         disabled={pending}
         className={cn(
-          buttonVariants({ variant: "primary", className: "mt-8 w-full" }),
+          buttonVariants({ variant: "primary", className: "mt-5 w-full px-4 sm:mt-6 sm:px-7" }),
           pending && "animate-pulse",
         )}
       >

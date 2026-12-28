@@ -4,7 +4,11 @@ import { SectionHeading } from "./section-heading";
 
 export function House() {
   return (
-    <section id="a-casa" aria-labelledby="casa-titulo" className="bg-card py-24 md:py-32">
+    <section
+      id="a-casa"
+      aria-labelledby="casa-titulo"
+      className="scroll-mt-16 md:scroll-mt-20 bg-card py-16 md:py-24"
+    >
       <Reveal className="mx-auto max-w-3xl px-5 md:px-8">
         <SectionHeading id="casa-titulo" eyebrow="A Casa">
           {house.title}

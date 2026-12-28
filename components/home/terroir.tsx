@@ -7,13 +7,13 @@ export function Terroir() {
     <section
       id="terroir"
       aria-labelledby="terroir-titulo"
-      className="bg-secondary py-24 text-secondary-foreground md:py-32"
+      className="scroll-mt-16 md:scroll-mt-20 bg-secondary py-16 text-secondary-foreground md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading id="terroir-titulo" eyebrow="Terroir" tone="green">
           O Cerrado em números
         </SectionHeading>
-        <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
+        <dl className="mt-10 md:mt-14 grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
           {terroirFacts.map((fact, index) => (
             <Reveal key={fact.label} delay={index * 0.08}>
               <div className="border-t border-gold/60 pt-6">

@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ClubForm } from "@/components/clube/clube-form";
@@ -44,7 +45,7 @@ export default function PrimeiraSafraPage() {
 
       <section
         aria-labelledby="safra-titulo"
-        className="bg-surface-dark pt-36 pb-20 text-surface-dark-foreground md:pt-44 md:pb-28"
+        className="bg-surface-dark pt-28 pb-16 text-surface-dark-foreground md:pt-36 md:pb-20"
       >
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <p className="font-mono text-xs tracking-[0.25em] text-gold uppercase">
@@ -66,15 +67,15 @@ export default function PrimeiraSafraPage() {
         </div>
       </section>
 
-      <section aria-labelledby="vinhos-titulo" className="bg-card py-24 md:py-32">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-[2fr_3fr] md:px-8">
-          <Reveal className="mx-auto w-full max-w-[12rem]">
+      <section aria-labelledby="vinhos-titulo" className="bg-card py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-[auto_1fr] items-center justify-center gap-6 md:grid-cols-[auto_minmax(0,36rem)] px-5 sm:gap-10 md:gap-16 md:px-8">
+          <Reveal className="justify-self-center md:justify-self-end">
             <Image
               src={garrafa}
               alt="Garrafa do Saurá Syrah com cápsula vinho e o rótulo de dois pássaros sobre um ramo de videira."
               placeholder="blur"
-              sizes="192px"
-              className="h-auto w-full rounded-2xl shadow-lg"
+              sizes="(min-width: 768px) 144px, 96px"
+              className="h-[min(52svh,25rem)] w-auto rounded-2xl shadow-lg md:h-[min(62svh,34rem)]"
             />
           </Reveal>
           <Reveal delay={0.1}>
@@ -89,15 +90,15 @@ export default function PrimeiraSafraPage() {
         </div>
       </section>
 
-      <section aria-labelledby="como-titulo" className="bg-background py-24 md:py-32">
+      <section aria-labelledby="como-titulo" className="bg-background py-16 md:py-24">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <SectionHeading id="como-titulo" eyebrow="Como funciona">
             Três passos
           </SectionHeading>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
+          <ol className="mt-8 grid gap-5 md:mt-12 md:gap-6 md:grid-cols-3">
             {steps.map((step, index) => (
               <li key={step.title}>
-                <Reveal delay={index * 0.08} className="h-full border-t border-terra pt-6">
+                <Reveal delay={index * 0.08} className="h-full border-t border-terra pt-4 md:pt-6">
                   <p className="font-mono text-sm text-terra-ink">0{index + 1}</p>
                   <h3 className="mt-2 text-2xl">{step.title}</h3>
                   <p className="mt-2 text-muted-foreground">{step.text}</p>
@@ -111,14 +112,15 @@ export default function PrimeiraSafraPage() {
       <section
         id="clube"
         aria-labelledby="clube-form-titulo"
-        className="scroll-mt-20 bg-surface-dark py-24 text-surface-dark-foreground md:py-32"
+        className="scroll-mt-16 bg-surface-dark py-6 text-surface-dark-foreground sm:py-10 md:scroll-mt-20 md:py-14"
       >
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2 md:px-8">
+        <div className="mx-auto grid max-w-6xl items-center gap-4 px-5 md:grid-cols-2 md:gap-12 md:px-8">
           <div>
             <SectionHeading id="clube-form-titulo" eyebrow="Inscrição" tone="dark">
               Clube de Fundadores
             </SectionHeading>
-            <p className="mt-6 max-w-md font-serif text-xl text-surface-dark-foreground/90">
+            {/* No celular o texto repete o topo da página; sai para o formulário caber na tela. */}
+            <p className="mt-6 hidden max-w-md font-serif text-xl text-surface-dark-foreground/90 md:block">
               A primeira safra é pequena. Garrafas limitadas, sem mínimo de compra. Quem está no
               Clube recebe o aviso antes.
             </p>
@@ -127,22 +129,20 @@ export default function PrimeiraSafraPage() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-titulo" className="bg-background py-24 md:py-32">
+      <section aria-labelledby="faq-titulo" className="bg-background py-12 md:py-14">
         <div className="mx-auto max-w-3xl px-5 md:px-8">
           <SectionHeading id="faq-titulo" eyebrow="Dúvidas">
             Perguntas frequentes
           </SectionHeading>
-          <div className="mt-10 divide-y divide-border border-y border-border">
+          <div className="mt-6 divide-y divide-border border-y border-border md:mt-8">
             {faq.map((item) => (
-              <details key={item.q} className="group py-5">
+              <details key={item.q} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl">
                   {item.q}
-                  <span
+                  <Plus
                     aria-hidden
-                    className="text-terra-ink transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
+                    className="size-5 shrink-0 text-terra-ink transition-transform duration-300 ease-out-soft group-open:rotate-45"
+                  />
                 </summary>
                 <p className="mt-3 text-muted-foreground">{item.a}</p>
               </details>
