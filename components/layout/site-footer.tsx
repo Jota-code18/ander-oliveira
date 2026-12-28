@@ -27,6 +27,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/diario" className="hover:underline">
+                Diário
+              </Link>
+            </li>
           </ul>
         </nav>
 

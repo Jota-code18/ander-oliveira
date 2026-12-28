@@ -2,16 +2,16 @@
 
 Uma palavra-chave principal por página. Lista inicial; refinar com volumes de busca.
 
-| Página             | Palavra-chave principal        | Secundárias                          |
-| ------------------ | ------------------------------ | ------------------------------------ |
-| /                  | vinho do Cerrado               | vinícola em Goiás, vinho goiano      |
-| /primeira-safra    | lançamento vinho goiano        | primeira safra, reserva de vinho     |
-| /vinhos            | vinho goiano                   | vinho de altitude, vinho brasileiro  |
-| /saura             | Saurá Syrah                    | Syrah brasileiro, vinho do Cerrado   |
-| /a-casa            | vinícola em Goiás              | vinícola Nerópolis, Ander & Oliveira |
-| /terroir           | vinho de altitude              | terroir do Cerrado, solo do Cerrado  |
-| /para-restaurantes | vinho para restaurante Goiânia | carta de vinhos, fornecedor de vinho |
-| /diario            | vinho do Cerrado               | harmonização, safra                  |
+| Página             | Palavra-chave principal                                          | Secundárias                          |
+| ------------------ | ---------------------------------------------------------------- | ------------------------------------ |
+| /                  | vinho do Cerrado                                                 | vinícola em Goiás, vinho goiano      |
+| /primeira-safra    | lançamento vinho goiano                                          | primeira safra, reserva de vinho     |
+| /vinhos            | vinho goiano                                                     | vinho de altitude, vinho brasileiro  |
+| /saura             | Saurá Syrah                                                      | Syrah brasileiro, vinho do Cerrado   |
+| /a-casa            | vinícola em Goiás                                                | vinícola Nerópolis, Ander & Oliveira |
+| /terroir           | vinho de altitude                                                | terroir do Cerrado, solo do Cerrado  |
+| /para-restaurantes | vinho para restaurante Goiânia                                   | carta de vinhos, fornecedor de vinho |
+| /diario            | vinho do Cerrado (artigos: vinho de inverno, servir vinho tinto) | harmonização, safra                  |
 
 A casa não recebe visitas nem faz eventos na vinícola, por isso não há página de enoturismo.
 
