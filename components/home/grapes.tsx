@@ -5,12 +5,12 @@ import { SectionHeading } from "./section-heading";
 
 export function Grapes() {
   return (
-    <section aria-labelledby="castas-titulo" className="bg-background py-24 md:py-32">
+    <section aria-labelledby="castas-titulo" className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading id="castas-titulo" eyebrow="No vinhedo">
           As castas
         </SectionHeading>
-        <ul className="mt-14 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-4 sm:auto-cols-[45%] md:grid-flow-row md:grid-cols-4 md:overflow-visible">
+        <ul className="mt-10 md:mt-14 grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-4 sm:auto-cols-[45%] md:grid-flow-row md:grid-cols-4 md:overflow-visible">
           {grapes.map((grape, index) => (
             <li key={grape.name} className="snap-start">
               <Reveal delay={index * 0.08} className="h-full">

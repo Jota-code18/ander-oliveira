@@ -4,7 +4,7 @@ import { manifesto } from "@/lib/content/home";
 
 export function Manifesto() {
   return (
-    <section aria-labelledby="manifesto-titulo" className="bg-background py-24 md:py-32">
+    <section aria-labelledby="manifesto-titulo" className="bg-background py-16 md:py-24">
       <div className="mx-auto max-w-3xl px-5 text-center md:px-8">
         <h2 id="manifesto-titulo" className="sr-only">
           Como fazemos
