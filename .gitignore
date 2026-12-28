@@ -42,3 +42,7 @@ next-env.d.ts
 coverage
 playwright-report
 test-results
+
+# Stryker
+.stryker-tmp/
+reports/

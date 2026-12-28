@@ -90,3 +90,34 @@ describe("validateSignup", () => {
       expect(Object.keys(result.errors).sort()).toEqual(["consent", "name", "whatsapp"]);
   });
 });
+
+describe("casos de borda do Clube", () => {
+  it("aceita o menor DDD do país (11)", () => {
+    expect(normalizeBrazilPhone("(11) 99999-9999")).toBe("5511999999999");
+  });
+
+  it("tira todos os zeros do começo, inclusive o 00 de discagem internacional", () => {
+    expect(normalizeBrazilPhone("0055 62 99999-9999")).toBe("5562999999999");
+  });
+
+  it("recusa número de outro país", () => {
+    expect(normalizeBrazilPhone("+44 62 99999-9999")).toBeNull();
+  });
+
+  it("aceita nome com 2 letras", () => {
+    const result = validateSignup({ name: "Jo", whatsapp: "(62) 99999-9999", consent: "on" });
+    expect(result.ok).toBe(true);
+  });
+
+  it("explica o erro de consentimento e de garrafas", () => {
+    const result = validateSignup({
+      name: "Maria",
+      whatsapp: "(62) 99999-9999",
+      bottles: "0",
+    });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors.consent).toMatch(/consentimento/);
+    expect(result.errors.bottles).toMatch(new RegExp(`1 a ${MAX_BOTTLES_HINT}`));
+  });
+});

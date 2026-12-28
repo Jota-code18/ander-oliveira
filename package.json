@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "e2e": "playwright test --trace off",
-    "check": "npm run lint && npm run typecheck && npm run knip && npm run arch && npm run test"
+    "check": "npm run lint && npm run typecheck && npm run knip && npm run arch && npm run test",
+    "mutation": "stryker run"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.1",
@@ -39,6 +40,8 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@playwright/test": "^1.66.0",
+    "@stryker-mutator/core": "^10.3.0",
+    "@stryker-mutator/vitest-runner": "^10.3.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
