@@ -19,6 +19,9 @@ A casa não recebe visitas nem faz eventos na vinícola. A venda é direta, pelo
 - [Início](https://andereoliveira.com.br/): a casa, o Saurá, o Cerrado e as castas.
 - [Primeira Safra](https://andereoliveira.com.br/primeira-safra): lançamento, Clube de Fundadores e perguntas frequentes.
 - [Para restaurantes](https://andereoliveira.com.br/para-restaurantes): contato comercial para restaurantes, bares e empórios que querem o Saurá na carta.
+- [Diário](https://andereoliveira.com.br/diario): textos sobre vinho do Cerrado, safra e mesa.
+  - [Vinho de inverno: como a uva amadurece no Cerrado](https://andereoliveira.com.br/diario/vinho-de-inverno-no-cerrado): dupla poda e colheita no inverno seco.
+  - [Como servir e guardar vinho tinto no calor de Goiás](https://andereoliveira.com.br/diario/como-servir-vinho-tinto-no-calor): temperatura de serviço e guarda em casa.
 - [Política de privacidade](https://andereoliveira.com.br/privacidade): como tratamos os dados do Clube.
 - [Trocas e devoluções](https://andereoliveira.com.br/trocas-e-devolucoes): desistência em 7 dias com reembolso total, garrafa com defeito e entrega avariada.
 

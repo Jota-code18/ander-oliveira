@@ -2,13 +2,19 @@
 
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Wordmark } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { mainNav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/** Páginas que abrem com uma faixa escura: só nelas o cabeçalho começa transparente. */
+const DARK_HERO = new Set(["/", "/primeira-safra", "/para-restaurantes"]);
+
 export function SiteHeader() {
+  const pathname = usePathname();
+  const overDarkHero = DARK_HERO.has(pathname);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -23,7 +29,9 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 text-surface-dark-foreground transition-colors duration-300 ease-out-soft",
-        scrolled || open ? "bg-surface-dark/95 shadow-md backdrop-blur" : "bg-transparent",
+        scrolled || open || !overDarkHero
+          ? "bg-surface-dark/95 shadow-md backdrop-blur"
+          : "bg-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 md:h-20 md:px-8">

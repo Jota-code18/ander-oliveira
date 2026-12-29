@@ -7,6 +7,7 @@ export const pages = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/primeira-safra", priority: 0.9, changeFrequency: "weekly" },
   { path: "/para-restaurantes", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/diario", priority: 0.6, changeFrequency: "weekly" },
   { path: "/privacidade", priority: 0.2, changeFrequency: "yearly" },
   { path: "/trocas-e-devolucoes", priority: 0.2, changeFrequency: "yearly" },
 ] as const satisfies ReadonlyArray<{
@@ -96,5 +97,31 @@ export function launchEventJsonLd(launchDate: string | null = site.launchDate) {
     eventStatus: "https://schema.org/EventScheduled",
     location: { "@type": "VirtualLocation", url: absoluteUrl("/primeira-safra") },
     organizer: { "@id": wineryId },
+  };
+}
+
+/** Artigo do Diário (schema.org BlogPosting), assinado pela casa. */
+export function blogPostingJsonLd(article: {
+  slug: string;
+  title: string;
+  description: string;
+  date: string;
+  author: string;
+}) {
+  const url = absoluteUrl(`/diario/${article.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#artigo`,
+    headline: article.title,
+    description: article.description,
+    datePublished: article.date,
+    dateModified: article.date,
+    inLanguage: "pt-BR",
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl(ogImage.url),
+    author: { "@type": "Organization", name: article.author, url: site.url },
+    publisher: { "@id": wineryId },
   };
 }

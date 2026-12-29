@@ -11,7 +11,7 @@ Uma palavra-chave principal por página. Lista inicial; refinar com volumes de b
 | /a-casa              | vinícola em Goiás              | vinícola Nerópolis, Ander & Oliveira |
 | /terroir             | vinho de altitude              | terroir do Cerrado, solo do Cerrado  |
 | /para-restaurantes   | vinho para restaurante Goiânia | carta de vinhos, fornecedor de vinho |
-| /diario              | vinho do Cerrado               | harmonização, safra                  |
+| /diario              | vinho do Cerrado (artigos)     | harmonização, safra                  |
 | /trocas-e-devolucoes | trocas e devoluções            | direito de arrependimento, reembolso |
 
 A casa não recebe visitas nem faz eventos na vinícola, por isso não há página de enoturismo.

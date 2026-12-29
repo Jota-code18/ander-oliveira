@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   absoluteUrl,
+  blogPostingJsonLd,
   breadcrumbJsonLd,
   launchEventJsonLd,
   openGraphFor,
@@ -77,5 +78,25 @@ describe("openGraphFor", () => {
     const og = openGraphFor("/primeira-safra");
     expect(og.url).toBe("/primeira-safra");
     expect(og.images[0]).toMatchObject({ url: "/images/og.jpg", width: 1200, height: 630 });
+  });
+});
+
+describe("blogPostingJsonLd", () => {
+  it("descreve o artigo com autor, data e URL absoluta", () => {
+    const data = blogPostingJsonLd({
+      slug: "teste",
+      title: "Título",
+      description: "Descrição",
+      date: "2026-12-28",
+      author: "Família",
+    });
+    expect(data["@type"]).toBe("BlogPosting");
+    expect(data.url).toBe("https://andereoliveira.com.br/diario/teste");
+    expect(data.datePublished).toBe("2026-12-28");
+    expect(data.author).toEqual({
+      "@type": "Organization",
+      name: "Família",
+      url: "https://andereoliveira.com.br",
+    });
   });
 });
