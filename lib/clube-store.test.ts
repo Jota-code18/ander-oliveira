@@ -16,6 +16,7 @@ describe("saveSignup", () => {
     const [url, init] = fetcher.mock.calls[0];
     expect(url).toBe("https://exemplo.test/hook");
     expect(init.method).toBe("POST");
+    expect(init.headers).toEqual({ "content-type": "application/json" });
     expect(JSON.parse(init.body)).toMatchObject({ ...signup, origem: "site" });
   });
 
