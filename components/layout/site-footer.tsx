@@ -55,8 +55,18 @@ export function SiteFooter() {
               </li>
             ) : null}
             <li>
+              <Link href="/para-restaurantes" className="hover:underline">
+                Para restaurantes
+              </Link>
+            </li>
+            <li>
               <Link href="/privacidade" className="hover:underline">
                 Política de privacidade
+              </Link>
+            </li>
+            <li>
+              <Link href="/trocas-e-devolucoes" className="hover:underline">
+                Trocas e devoluções
               </Link>
             </li>
           </ul>

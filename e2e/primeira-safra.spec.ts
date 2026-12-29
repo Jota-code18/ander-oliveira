@@ -34,3 +34,12 @@ test("a política de privacidade existe", async ({ page }) => {
   await page.goto("/privacidade");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Política de privacidade");
 });
+
+test("a página de trocas e devoluções explica a desistência em 7 dias", async ({ page }) => {
+  await page.goto("/trocas-e-devolucoes");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Trocas e devoluções");
+  await expect(page.getByRole("heading", { level: 2, name: /7 dias/ })).toBeVisible();
+  await expect(
+    page.locator("footer").getByRole("link", { name: "Trocas e devoluções" }),
+  ).toBeVisible();
+});

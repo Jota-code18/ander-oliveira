@@ -39,6 +39,10 @@ describe("readCookie", () => {
     expect(readCookie("k=a%20b=c", "k")).toBe("a b=c");
   });
 
+  it("tira espaços em volta do valor", () => {
+    expect(readCookie("k= sim ", "k")).toBe("sim");
+  });
+
   it("retorna null sem o cookie", () => {
     expect(readCookie("", AGE_COOKIE)).toBeNull();
   });

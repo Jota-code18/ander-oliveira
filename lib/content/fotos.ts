@@ -36,4 +36,10 @@ export const fotos = {
     author: "Anna Zakharova",
     page: "https://unsplash.com/photos/uzDf8Up0M8s",
   },
+  restaurantes: {
+    id: "1612853444326-b6d5d3c7d6ae",
+    description: "Taça de vinho tinto",
+    author: "Олег Мороз",
+    page: "https://unsplash.com/photos/8iwSg6eUuZs",
+  },
 } satisfies Record<string, UnsplashPhoto>;

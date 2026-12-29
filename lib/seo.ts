@@ -6,8 +6,10 @@ type ChangeFrequency = "daily" | "weekly" | "monthly" | "yearly";
 export const pages = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/primeira-safra", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/para-restaurantes", priority: 0.6, changeFrequency: "monthly" },
   { path: "/diario", priority: 0.6, changeFrequency: "weekly" },
   { path: "/privacidade", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/trocas-e-devolucoes", priority: 0.2, changeFrequency: "yearly" },
 ] as const satisfies ReadonlyArray<{
   path: string;
   priority: number;

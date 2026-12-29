@@ -42,6 +42,19 @@ jobs:
           files: ./coverage/lcov.info
           fail_ci_if_error: false
 
+  mutacao:
+    name: Mutação (Stryker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Stryker (verificação de idade e Clube; mínimo 70%)
+        run: npm run mutation
+
   e2e:
     name: Playwright
     runs-on: ubuntu-latest
