@@ -54,6 +54,11 @@ export function SiteFooter() {
                 Política de privacidade
               </Link>
             </li>
+            <li>
+              <Link href="/trocas-e-devolucoes" className="hover:underline">
+                Trocas e devoluções
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
